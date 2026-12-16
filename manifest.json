@@ -1,0 +1,54 @@
+{
+  "manifest_version": 3,
+  "name": "DeepSeek Browser Agent",
+  "version": "1.3.0",
+  "description": "A permission-first DeepSeek AI agent for browsing in Firefox.",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "deepseek-browser-agent@example.local",
+      "strict_min_version": "128.0"
+    }
+  },
+  "permissions": [
+    "tabs",
+    "storage",
+    "scripting",
+    "activeTab",
+    "webNavigation"
+  ],
+  "host_permissions": [
+    "https://api.deepseek.com/*",
+    "http://*/*",
+    "https://*/*"
+  ],
+  "background": {
+    "scripts": [
+      "background.js"
+    ]
+  },
+  "sidebar_action": {
+    "default_title": "DeepSeek Agent",
+    "default_panel": "sidebar.html",
+    "default_icon": "icons/icon.svg"
+  },
+  "action": {
+    "default_title": "Open DeepSeek Agent",
+    "default_icon": "icons/icon.svg"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://*/*",
+        "https://*/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  }
+}

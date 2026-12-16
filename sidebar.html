@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>DeepSeek Agent</title><link rel="stylesheet" href="sidebar.css"></head>
+<body>
+<header><div class="brand"><div class="mark">D</div><div><strong>DeepSeek Agent</strong><small>Firefox browser assistant</small></div></div><button id="settingsToggle" class="iconbtn" title="Settings">⚙</button></header>
+<section id="settings" class="settings hidden">
+  <label>DeepSeek API key<input id="apiKey" type="password" placeholder="sk-..." autocomplete="off"></label>
+  <label>Model API ID<input id="model" value="deepseek-flash" spellcheck="false"></label>
+  <p class="hint">The API model ID is configurable. Use a model ID enabled in your DeepSeek account.</p>
+  <label class="check"><input id="memoryEnabled" type="checkbox" checked> Use structured long-term memory</label>
+  <label>Structured memory (JSON)<textarea id="structuredMemory" rows="12" spellcheck="false"></textarea></label>
+  <p class="hint">Categories: facts, preferences, projects, instructions, notes. The agent can save durable details you explicitly share. Never store passwords, API keys, or payment secrets.</p>
+  <button id="saveMemory" class="secondary">Save memory</button><span id="memoryStatus" class="status"></span>
+  <button id="saveSettings" class="primary">Save settings</button><span id="settingsStatus" class="status"></span>
+</section>
+<main><div class="notice">Automatic mode: ordinary browsing, hover, and pointer moves run without prompts. Submitting forms/composers, clicking or pressing Enter on high-risk controls, and typing into sensitive fields require your approval.</div>
+<div id="chat" class="chat"><div class="bubble assistant">Hi! I can read pages, inspect elements, control a virtual mouse cursor (move, hover, click, double-click, right-click, drag, wheel scroll), press keys, navigate, and remember structured details. What would you like me to do?</div></div>
+<div id="approval" class="approval hidden"><strong id="approvalTitle">High-risk action needs approval</strong><div id="approvalDetails"></div><div class="actions"><button id="deny" class="secondary">Deny</button><button id="approve" class="primary">Approve</button></div></div>
+</main>
+<footer><textarea id="prompt" rows="2" placeholder="Ask the browser agent..."></textarea><div class="footerrow"><span id="tabInfo">Current tab</span><button id="send" class="primary">Send ↑</button></div></footer>
+<script src="sidebar.js"></script></body></html>
